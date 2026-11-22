@@ -1,0 +1,50 @@
+.maze-button-group {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 15px;
+  overflow-x: auto;
+}
+
+.maze-map-scroll {
+  overflow-x: auto;
+  padding-bottom: 10px;
+}
+
+/*
+ * 地图和格子的样式写在父页面，是因为两种解法共用同一套底色。
+ * React 的 css 是全局的，所以格子类名统一收在 .maze-map 里，避免污染其他 demo 页。
+ */
+.maze-map {
+  border: 2px solid #6a6f77;
+  margin: 0 auto;
+}
+
+.maze-map .line {
+  height: 30px;
+  width: 100%;
+}
+
+.maze-map .wall,
+.maze-map .road,
+.maze-map .path,
+.maze-map .visited {
+  width: 30px;
+  height: 30px;
+  display: inline-block;
+}
+
+.maze-map .wall {
+  background: #45494c;
+}
+
+.maze-map .road {
+  background: #ffffff;
+}
+
+.maze-map .path {
+  background: #f57a7a;
+}
+
+.maze-map .visited {
+  background: #999999;
+}

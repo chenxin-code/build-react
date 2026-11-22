@@ -8,6 +8,9 @@ import GroupOrder from './page/demo/GroupOrder'
 import TestApi from './page/demo/TestApi'
 import FatherSonComponent from './page/demo/FatherSonComponent'
 import BrotherComponent from './page/demo/BrotherComponent'
+import Maze from './page/demo/Maze'
+import Maze1 from './page/demo/Maze/Maze1'
+import Maze2 from './page/demo/Maze/Maze2'
 import NotFound from './page/NotFound'
 
 const routes = [
@@ -54,6 +57,25 @@ const routes = [
       {
         path: 'brother-component',
         element: <BrotherComponent />,
+      },
+      {
+        path: 'maze',
+        element: <Maze />,
+        // build-vue2 那边没配默认子路由，点「迷宫」会先进空白页，这里补上
+        children: [
+          {
+            index: true,
+            element: <Navigate to="1" replace />,
+          },
+          {
+            path: '1',
+            element: <Maze1 />,
+          },
+          {
+            path: '2',
+            element: <Maze2 />,
+          },
+        ],
       },
     ],
   },

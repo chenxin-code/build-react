@@ -14,6 +14,7 @@ const demoIndexData = [
   { title: '第三方接口测试', path: 'test-api' },
   { title: '父子组件通信', path: 'father-son-component' },
   { title: '兄弟组件通信', path: 'brother-component' },
+  { title: '迷宫', path: 'maze' },
 ]
 
 function DemoIndex() {
@@ -26,6 +27,12 @@ function DemoIndex() {
   useEffect(() => {
     setDemoIndex(shuffle(demoIndexData))
   }, [])
+
+  // 有子路由的 demo（如迷宫）停在 /demo/maze/1 上，只比全等就永远不会高亮
+  const isActivePath = (path) => {
+    const base = `/demo/${path}`
+    return location.pathname === base || location.pathname.startsWith(`${base}/`)
+  }
 
   const checkOverflow = useCallback(() => {
     const tabRow = tabRowRef.current
@@ -92,7 +99,7 @@ function DemoIndex() {
         <div className="tab-row" ref={tabRowRef}>
           <Button.Group>
             {demoIndex.map((item) => {
-              const isActive = location.pathname === `/demo/${item.path}`
+              const isActive = isActivePath(item.path)
               return (
                 <Button
                   key={item.path}

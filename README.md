@@ -40,6 +40,7 @@ npm run dev
 | 第三方接口测试 | `/demo/test-api` | 百度新闻 / 淘宝搜索提示接口调用与结果展示 |
 | 父子组件通信 | `/demo/father-son-component` | props / 回调 / context / ref 四种组件通信方式 |
 | 兄弟组件通信 | `/demo/brother-component` | Redux 与 eventBus 两种兄弟组件通信方式 |
+| 迷宫 | `/demo/maze` | 嵌套子路由：递归回溯 / 栈 + 生成器两种解法动画 |
 
 ## 路由说明
 
