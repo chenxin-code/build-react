@@ -344,7 +344,7 @@ function CfSamsara() {
         width={420}
         style={{ maxWidth: '92vw' }}
         rootClassName="cf-samsara-modal"
-        onOk={() => setInfoVisible(false)}
+        footer={null}
         onCancel={() => setInfoVisible(false)}
       >
         {infoMode === 'cost' ? (
@@ -392,7 +392,7 @@ function CfSamsara() {
         width={420}
         style={{ maxWidth: '92vw' }}
         rootClassName="cf-samsara-modal"
-        onOk={() => setPickVisible(false)}
+        footer={null}
         onCancel={() => setPickVisible(false)}
       >
         <p className="info-note">这一格的中奖概率固定为 {pickCell ? oddsText(pickCell) : ''},选择哪个奖品都不改概率。</p>
