@@ -1,0 +1,13 @@
+/*
+ * 浏览器默认的 body margin 8px 会让 antd 弹框锁滚动时的补偿算错：
+ * 它给 body 加 width: calc(100% - 滚动条宽)，但没扣 margin，
+ * 于是弹框一开一关，整页内容宽度会跳 16px，看起来像在左右抖。
+ * 把外边距收归 #root 的内边距：视觉不变，补偿和原宽度就对得上了。
+ */
+body {
+  margin: 0;
+}
+
+#root {
+  padding: 8px;
+}
