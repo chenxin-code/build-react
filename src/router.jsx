@@ -11,6 +11,7 @@ import BrotherComponent from './page/demo/BrotherComponent'
 import Maze from './page/demo/Maze'
 import Maze1 from './page/demo/Maze/Maze1'
 import Maze2 from './page/demo/Maze/Maze2'
+import CfSamsara from './page/demo/CfSamsara'
 import NotFound from './page/NotFound'
 
 const routes = [
@@ -76,6 +77,10 @@ const routes = [
             element: <Maze2 />,
           },
         ],
+      },
+      {
+        path: 'cf-samsara',
+        element: <CfSamsara />,
       },
     ],
   },

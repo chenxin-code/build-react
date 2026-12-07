@@ -1,0 +1,354 @@
+.cf-samsara {
+  max-width: 900px;
+  margin: 0 auto;
+  color: #e8e2d5;
+}
+
+.cf-samsara .stage {
+  display: flex;
+  /* 右侧战绩栏去掉后只剩奖池一块，靠左会留一大片空白 */
+  justify-content: center;
+}
+
+.cf-samsara .grid {
+  display: grid;
+  grid-template-columns: repeat(4, 132px);
+  grid-template-rows: repeat(4, 132px);
+  gap: 8px;
+  padding: 14px;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, #2a2118 0%, #171310 70%);
+  border: 1px solid #4a3c28;
+}
+
+.cf-samsara .cell {
+  position: relative;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #262019, #1a1613);
+  border: 1px solid #443724;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+}
+
+.cf-samsara .cell-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px;
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* 官方道具图是 675×300 的横图，框按比例放宽并用 contain，整张图才不会被裁掉 */
+.cf-samsara .pic,
+.cf-samsara-modal .pick-item .pic {
+  width: 76px;
+  height: 34px;
+  object-fit: contain;
+  border-radius: 4px;
+  background: #241f18;
+}
+
+.cf-samsara .name {
+  font-size: 13px;
+  line-height: 1.2;
+  color: #efe6d2;
+}
+
+.cf-samsara .meta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 11px;
+}
+
+.cf-samsara .odds {
+  color: #6f6450;
+}
+
+.cf-samsara .stamp {
+  font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #7d7361;
+  border: 1px solid #4a4133;
+}
+
+/* 和概率同行排在右侧，不用绝对定位：绝对定位会压住下面那行概率 */
+.cf-samsara .picker {
+  /* 按钮默认按行盒排文字，11px 字号下行盒比字形矮，字会往上偏；行盒给到 12px 再用 flex 居中才上下对称 */
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  line-height: 12px;
+  background: #201b15;
+  color: #d9cfae;
+  border: 1px solid #55472f;
+  border-radius: 4px;
+  padding: 2px 5px;
+  cursor: pointer;
+}
+
+/* 手机上的命中区：往外圈 8/5px 到约 43.6×33.6，不改盒子尺寸也不影响布局 */
+.cf-samsara .picker::before {
+  content: '';
+  position: absolute;
+  inset: -8px -5px;
+}
+
+/* 转圈期间锁定：中奖格已经定死，这时候还能换奖品就说不通了 */
+.cf-samsara .picker:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+
+.cf-samsara .picker:not(:disabled):hover {
+  border-color: #f2c14e;
+  color: #ffd97a;
+}
+
+.cf-samsara .cell.is-drawn {
+  opacity: 0.42;
+  filter: grayscale(0.7);
+}
+
+.cf-samsara .cell.is-active {
+  transform: translateY(-2px);
+  border-color: #f2c14e;
+  box-shadow: 0 0 0 1px #f2c14e, 0 0 18px rgba(242, 193, 78, 0.45);
+}
+
+.cf-samsara .cell.is-win {
+  border-color: #ffd97a;
+  box-shadow: 0 0 0 2px #ffd97a, 0 0 26px rgba(255, 217, 122, 0.6);
+}
+
+/* 停格闪光：一次性的 conic 光晕，动画结束就靠卸载收掉 */
+.cf-samsara .burst {
+  position: absolute;
+  inset: -40%;
+  background: conic-gradient(from 0deg, rgba(255, 226, 143, 0) 0deg, rgba(255, 226, 143, 0.55) 30deg, rgba(255, 226, 143, 0) 60deg);
+  animation: cf-samsara-burst 0.9s ease-out 1 forwards;
+  pointer-events: none;
+}
+
+@keyframes cf-samsara-burst {
+  from { opacity: 0.9; transform: rotate(0deg) scale(0.6); }
+  to { opacity: 0; transform: rotate(220deg) scale(1.15); }
+}
+
+.cf-samsara .core {
+  grid-area: 2 / 2 / 4 / 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(80, 60, 30, 0.35), rgba(30, 24, 18, 0.6));
+  border: 1px dashed #5a4a2e;
+}
+
+.cf-samsara .hud {
+  /* 430 = 两个购买按钮各 210 + 10 间隙；放不下时 auto-fit 自动堆成一列 */
+  max-width: 430px;
+  margin: 0 auto 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+/* 说明按钮整行居中，保持彼此 10px 的间距，不跟着上面两列被拉开 */
+.cf-samsara .info-bar {
+  /* 1 / -1 而不是 span 2：堆成单列时 span 2 会多撑出一条隐式列 */
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* el-button 的 success / info plain 配色，antd 没有对应预设，手动补上 */
+.cf-samsara .hud .cf-samsara-buy {
+  color: #67c23a;
+  background: #f0f9eb;
+  border-color: #b3e19d;
+  border-radius: 4px;
+}
+
+.cf-samsara .hud .cf-samsara-buy:not(:disabled):hover {
+  color: #fff;
+  background: #67c23a;
+  border-color: #67c23a;
+}
+
+.cf-samsara .hud .cf-samsara-info-btn {
+  color: #909399;
+  background: #f4f4f5;
+  border-color: #d3d4d6;
+  border-radius: 4px;
+}
+
+.cf-samsara .hud .cf-samsara-info-btn:not(:disabled):hover {
+  color: #fff;
+  background: #909399;
+  border-color: #909399;
+}
+
+.cf-samsara .keys,
+.cf-samsara .spent {
+  display: flex;
+  align-items: baseline;
+  gap: 2px;
+}
+
+/* 两行都只高亮数字，字号对齐 */
+.cf-samsara .keys-num,
+.cf-samsara .spent-num {
+  font-weight: 700;
+  color: #ffd97a;
+  line-height: 1;
+}
+
+.cf-samsara .keys-label,
+.cf-samsara .spent-label,
+.cf-samsara .keys-unit,
+.cf-samsara .spent-unit {
+  font-size: 12px;
+  color: #9c8f74;
+}
+
+.cf-samsara .cost {
+  font-size: 12px;
+  color: #8b8069;
+}
+
+.cf-samsara .cost-num {
+  font-weight: 700;
+  color: #ffd97a;
+}
+
+.cf-samsara .draw-btn {
+  /* 撑满中央区但封顶 210：写死 min-width 会把 .core 所在的两条轨道顶宽，窄屏整张轮盘就溢出。
+     减 24 是留左右各 12 的边距，不然手机上按钮会顶满整个中央区 */
+  width: calc(100% - 24px);
+  max-width: 210px;
+  height: 44px;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #fff4e0;
+  cursor: pointer;
+  background: linear-gradient(180deg, #e0463d, #a3231d);
+  box-shadow: 0 3px 0 #7d1a15, 0 0 16px rgba(224, 70, 61, 0.35);
+  transition: transform 0.08s ease, box-shadow 0.08s ease;
+}
+
+.cf-samsara .draw-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 0 #7d1a15, 0 0 22px rgba(224, 70, 61, 0.5);
+}
+
+.cf-samsara .draw-btn:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #7d1a15;
+}
+
+.cf-samsara .draw-btn:disabled {
+  cursor: not-allowed;
+  filter: grayscale(0.6) brightness(0.7);
+}
+
+.cf-samsara-modal .info-note {
+  font-size: 12px;
+  color: #8b8069;
+  margin: 0 0 10px;
+}
+
+.cf-samsara-modal .info-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.cf-samsara-modal .info-table th,
+.cf-samsara-modal .info-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.cf-samsara-modal .info-table th {
+  color: #8b8069;
+  font-weight: 500;
+}
+
+.cf-samsara-modal .info-table td.num,
+.cf-samsara-modal .info-table th.num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.cf-samsara-modal .info-table tr.is-drawn td {
+  color: #9c8f74;
+  text-decoration: line-through;
+}
+
+.cf-samsara-modal .pick-list {
+  display: grid;
+  /* 110 = 96 图 + 12 内边距 + 2 边框；420 宽放三列，手机 92vw 放不下就自动变两列 */
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+
+.cf-samsara-modal .pick-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 6px;
+  border-radius: 8px;
+  border: 1px solid #e5e0d2;
+  background: #fff;
+  cursor: pointer;
+}
+
+.cf-samsara-modal .pick-item .pic {
+  width: 96px;
+  height: 43px;
+}
+
+.cf-samsara-modal .pick-item:hover {
+  border-color: #f2c14e;
+}
+
+.cf-samsara-modal .pick-item.is-current {
+  border-color: #e0463d;
+  background: #fff8f0;
+}
+
+.cf-samsara-modal .pick-name {
+  font-size: 13px;
+  color: #3a3226;
+}
+
+@media (max-width: 720px) {
+  .cf-samsara .grid {
+    grid-template-columns: repeat(4, 1fr);
+    /* 360 视口下 Scar Light-白虎 这类长名字会换成两行：行高按最高的一行走，既不切字也不会参差不齐 */
+    grid-template-rows: repeat(4, minmax(92px, 1fr));
+  }
+
+  /* 92px 的行高放不下 34 图 + 名称 + 概率/选择按钮同行，高度缩到 28 才不挤掉最后一行，宽度跟着原图比例走 */
+  .cf-samsara .cell .pic {
+    width: 63px;
+    height: 28px;
+  }
+}

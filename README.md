@@ -41,6 +41,7 @@ npm run dev
 | 父子组件通信 | `/demo/father-son-component` | props / 回调 / context / ref 四种组件通信方式 |
 | 兄弟组件通信 | `/demo/brother-component` | Redux 与 eventBus 两种兄弟组件通信方式 |
 | 迷宫 | `/demo/maze` | 嵌套子路由：递归回溯 / 栈 + 生成器两种解法动画 |
+| CF轮回抽奖 | `/demo/cf-samsara` | 环形奖池跑马灯抽奖，抽中即出池、次数封顶、顶级奖励自选，钥匙消耗按斐波那契递增 |
 
 ## 路由说明
 

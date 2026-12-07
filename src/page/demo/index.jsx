@@ -15,6 +15,7 @@ const demoIndexData = [
   { title: '父子组件通信', path: 'father-son-component' },
   { title: '兄弟组件通信', path: 'brother-component' },
   { title: '迷宫', path: 'maze' },
+  { title: 'CF轮回抽奖', path: 'cf-samsara' },
 ]
 
 function DemoIndex() {
@@ -33,6 +34,11 @@ function DemoIndex() {
     const base = `/demo/${path}`
     return location.pathname === base || location.pathname.startsWith(`${base}/`)
   }
+
+  // /demo/cf-samsara?showLayman=1 时隐掉标题分隔线和导航条；用 visibility 不用 display，
+  // 是为了保留原有占位，页面布局不跟着往上跳
+  const isLayman = location.pathname === '/demo/cf-samsara' && new URLSearchParams(location.search).get('showLayman') === '1'
+  const hideStyle = { visibility: isLayman ? 'hidden' : '' }
 
   const checkOverflow = useCallback(() => {
     const tabRow = tabRowRef.current
@@ -89,8 +95,8 @@ function DemoIndex() {
 
   return (
     <div>
-      <Divider>DEMO</Divider>
-      <div className="tab-container">
+      <Divider style={hideStyle}>DEMO</Divider>
+      <div className="tab-container" style={hideStyle}>
         {showArrows && (
           <div className="arrow-left" onClick={scrollLeft}>
             <LeftOutlined />
